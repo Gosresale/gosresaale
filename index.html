@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GOSRESALE AI — Искусственный интеллект</title>
+  <meta name="description" content="Современный сайт про искусственный интеллект, мини-продукты, обучение и AI-инструменты." />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Inter, Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #070b12;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at top left, rgba(0, 255, 170, 0.18), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(0, 132, 255, 0.18), transparent 35%);
+      z-index: -2;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 45px 45px;
+      z-index: -1;
+      mask-image: linear-gradient(to bottom, black, transparent);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      outline: none;
+    }
+
+    .container {
+      width: min(1200px, 92%);
+      margin: 0 auto;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 99;
+      background: rgba(7, 11, 18, 0.78);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #00ff99, #00aaff);
+      display: grid;
+      place-items: center;
+      color: #031016;
+      font-weight: 900;
+      box-shadow: 0 0 35px rgba(0,255,153,0.35);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: #b6c3d1;
+    }
+
+    .nav-links a:hover {
+      color: #00ffb3;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-weight: 800;
+      transition: 0.25s;
+      font-size: 14px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #00ff99, #00aaff);
+      color: #031016;
+      box-shadow: 0 15px 45px rgba(0,255,153,0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 55px rgba(0,255,153,0.38);
+    }
+
+    .btn-ghost {
+      background: rgba(255,255,255,0.07);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255,255,255,0.12);
+    }
+
+    .hero {
+      padding: 95px 0 70px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 45px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border: 1px solid rgba(0,255,153,0.25);
+      background: rgba(0,255,153,0.07);
+      color: #8dffd0;
+      border-radius: 999px;
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 7vw, 82px);
+      line-height: 0.95;
+      letter-spacing: -3px;
+      margin-bottom: 24px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #ffffff, #00ffb3, #00aaff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: #b6c3d1;
+      font-size: 18px;
+      line-height: 1.7;
+      max-width: 660px;
+      margin-bottom: 28px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 34px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      max-width: 620px;
+    }
+
+    .stat-card {
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.09);
+    }
+
+    .stat-card strong {
+      font-size: 26px;
+      display: block;
+      color: #00ffb3;
+      margin-bottom: 4px;
+    }
+
+    .stat-card span {
+      color: #8ea0b5;
+      font-size: 13px;
+    }
+
+    .ai-card {
+      position: relative;
+      padding: 26px;
+      border-radius: 32px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.11), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 30px 100px rgba(0,0,0,0.45);
+      overflow: hidden;
+    }
+
+    .ai-card::before {
+      content: "";
+      position: absolute;
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      background: rgba(0,255,153,0.18);
+      filter: blur(45px);
+      right: -70px;
+      top: -70px;
+    }
+
+    .terminal {
+      position: relative;
+      background: #05080d;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      overflow: hidden;
+    }
+
+    .terminal-top {
+      display: flex;
+      gap: 8px;
+      padding: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: #ff5f57;
+    }
+
+    .dot:nth-child(2) {
+      background: #ffbd2e;
+    }
+
+    .dot:nth-child(3) {
+      background: #28c840;
+    }
+
+    .terminal-body {
+      padding: 22px;
+      color: #b9ffd9;
+      font-family: monospace;
+      line-height: 1.7;
+      min-height: 310px;
+    }
+
+    .terminal-body span {
+      color: #00aaff;
+      font-family: monospace;
+    }
+
+    .section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(32px, 5vw, 54px);
+      letter-spacing: -2px;
+      margin-bottom: 12px;
+    }
+
+    .section-title p {
+      color: #aab8ca;
+      max-width: 680px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card,
+    .product-card,
+    .review-card,
+    .pricing-card,
+    .profile-card,
+    .support-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 26px;
+      padding: 24px;
+      transition: 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card:hover,
+    .product-card:hover,
+    .review-card:hover,
+    .pricing-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0,255,153,0.35);
+      box-shadow: 0 20px 55px rgba(0,0,0,0.28);
+    }
+
+    .icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(0,255,153,0.22), rgba(0,170,255,0.22));
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      margin-bottom: 18px;
+    }
+
+    .feature-card h3,
+    .product-card h3,
+    .review-card h3,
+    .pricing-card h3 {
+      font-size: 21px;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p,
+    .product-card p,
+    .review-card p,
+    .pricing-card p {
+      color: #aab8ca;
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    .products-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .search {
+      flex: 1;
+      min-width: 240px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 14px 16px;
+      color: white;
+      outline: none;
+    }
+
+    .search::placeholder {
+      color: #738299;
+    }
+
+    .locked-box {
+      text-align: center;
+      padding: 36px;
+      border-radius: 26px;
+      border: 1px dashed rgba(0,255,153,0.35);
+      background: rgba(0,255,153,0.06);
+      margin-top: 20px;
+    }
+
+    .product-img {
+      height: 150px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(0,255,153,0.2), rgba(0,170,255,0.2));
+      display: grid;
+      place-items: center;
+      font-size: 46px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .price {
+      color: #00ffb3;
+      font-weight: 900;
+      font-size: 24px;
+      margin: 15px 0;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .profile-avatar {
+      width: 92px;
+      height: 92px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #00ff99, #00aaff);
+      display: grid;
+      place-items: center;
+      color: #031016;
+      font-size: 42px;
+      font-weight: 900;
+      margin-bottom: 18px;
+    }
+
+    .input {
+      width: 100%;
+      padding: 14px 15px;
+      margin-bottom: 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.11);
+      color: white;
+      outline: none;
+    }
+
+    .input::placeholder {
+      color: #77869b;
+    }
+
+    .chat-box {
+      height: 280px;
+      overflow-y: auto;
+      padding: 15px;
+      border-radius: 18px;
+      background: rgba(0,0,0,0.25);
+      border: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 14px;
+    }
+
+    .msg {
+      padding: 12px 14px;
+      border-radius: 16px;
+      margin-bottom: 10px;
+      max-width: 85%;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .bot {
+      background: rgba(0,255,153,0.11);
+      border: 1px solid rgba(0,255,153,0.2);
+      color: #d9ffe9;
+    }
+
+    .user {
+      margin-left: auto;
+      background: rgba(0,170,255,0.13);
+      border: 1px solid rgba(0,170,255,0.24);
+      color: #e7f7ff;
+    }
+
+    .pricing-card.featured {
+      border-color: rgba(0,255,153,0.45);
+      box-shadow: 0 0 60px rgba(0,255,153,0.1);
+    }
+
+    .pricing-list {
+      list-style: none;
+      margin: 20px 0;
+    }
+
+    .pricing-list li {
+      padding: 10px 0;
+      color: #b6c3d1;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .footer {
+      padding: 35px 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: #8190a6;
+      text-align: center;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.72);
+      backdrop-filter: blur(10px);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-box {
+      width: min(440px, 100%);
+      background: #0b111c;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 28px;
+      padding: 26px;
+      box-shadow: 0 30px 100px rgba(0,0,0,0.55);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .close {
+      background: rgba(255,255,255,0.08);
+      color: white;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      font-size: 20px;
+    }
+
+    .notice {
+      padding: 13px 14px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .notice.success {
+      background: rgba(0,255,153,0.1);
+      color: #9effd1;
+      border: 1px solid rgba(0,255,153,0.2);
+      display: block;
+    }
+
+    .notice.error {
+      background: rgba(255,80,80,0.1);
+      color: #ffb1b1;
+      border: 1px solid rgba(255,80,80,0.2);
+      display: block;
+    }
+
+    .admin-panel {
+      display: none;
+      margin-top: 24px;
+      padding: 24px;
+      border-radius: 26px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .admin-panel.active {
+      display: block;
+    }
+
+    .small {
+      color: #8392a8;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 60px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .nav-actions {
+        display: none;
+      }
+
+      .hero h1 {
+        letter-spacing: -1.5px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="logo">
+        <div class="logo-icon">AI</div>
+        <span>GOSRESALE AI</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#features">Возможности</a>
+        <a href="#products">Продукты</a>
+        <a href="#support">AI-помощник</a>
+        <a href="#pricing">Тарифы</a>
+      </nav>
+
+      <div class="nav-actions" id="navActions">
+        <button class="btn btn-ghost" onclick="openModal('login')">Войти</button>
+        <button class="btn btn-primary" onclick="openModal('register')">Регистрация</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">⚡ Искусственный интеллект для заработка и контента</div>
+
+          <h1>
+            Запусти свой путь в
+            <span class="gradient-text">AI-мире</span>
+          </h1>
+
+          <p>
+            Современная платформа про искусственный интеллект: мини-продукты,
+            AI-инструменты, промты, обучение, идеи для контента и автоматизация.
+            Всё в одном месте.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#products" class="btn btn-primary">Смотреть продукты</a>
+            <a href="#support" class="btn btn-ghost">Задать вопрос AI</a>
+          </div>
+
+          <div class="stats">
+            <div class="stat-card">
+              <strong>35+</strong>
+              <span>готовых AI-идей</span>
+            </div>
+            <div class="stat-card">
+              <strong>24/7</strong>
+              <span>AI-поддержка</span>
+            </div>
+            <div class="stat-card">
+              <strong>0₽</strong>
+              <span>старт без вложений</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ai-card">
+          <div class="terminal">
+            <div class="terminal-top">
+              <div class="dot"></div>
+              <div class="dot"></div>
+              <div class="dot"></div>
+            </div>
+            <div class="terminal-body">
+              <p><span>GOSRESALE_AI:</span> анализирую нишу...</p>
+              <p><span>→</span> TikTok контент</p>
+              <p><span>→</span> Telegram воронка</p>
+              <p><span>→</span> AI-продукт</p>
+              <p><span>→</span> автоматизация продаж</p>
+              <br />
+              <p><span>status:</span> готово к запуску ✅</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-title">
+          <h2>Что внутри платформы</h2>
+          <p>
+            Сайт сделан как основа для твоего AI-проекта: можно продавать продукты,
+            собирать аудиторию, вести поддержку и делать личный кабинет.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="feature-card">
+            <div class="icon">🤖</div>
+            <h3>AI-инструменты</h3>
+            <p>Промты, генераторы идей, сценарии, контент-планы и готовые шаблоны.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="icon">🔐</div>
+            <h3>Регистрация</h3>
+            <p>Пользователь должен войти, чтобы открыть продукты и личный кабинет.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="icon">💬</div>
+            <h3>AI-поддержка</h3>
+            <p>Встроенный мини-чат, который отвечает на частые вопросы клиентов.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="icon">📦</div>
+            <h3>Мини-продукты</h3>
+            <p>Гайды, базы ниш, чек-листы, промты и обучающие материалы.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="icon">📊</div>
+            <h3>Рост проекта</h3>
+            <p>Блоки для кейсов, отзывов, тарифов и воронки продаж.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="icon">⚙️</div>
+            <h3>Админ-панель</h3>
+            <p>Демо-панель для добавления новых продуктов прямо на сайте.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="products">
+      <div class="container">
+        <div class="section-title">
+          <h2>AI-продукты</h2>
+          <p>
+            Доступ к товарам открывается после регистрации. Это демо-логика на localStorage,
+            которую можно использовать на GitHub Pages.
+          </p>
+        </div>
+
+        <div class="products-toolbar">
+          <input class="search" id="productSearch" placeholder="Поиск продукта..." oninput="renderProducts()" />
+          <button class="btn btn-primary" onclick="handleProductAccess()">Получить доступ</button>
+        </div>
+
+        <div id="lockedProducts" class="locked-box">
+          <h3>🔒 Продукты закрыты</h3>
+          <p class="small">
+            Зарегистрируйся или войди в аккаунт, чтобы открыть каталог.
+          </p>
+          <br />
+          <button class="btn btn-primary" onclick="openModal('register')">Зарегистрироваться</button>
+        </div>
+
+        <div class="grid-3" id="productsGrid"></div>
+
+        <div class="admin-panel" id="adminPanel">
+          <h3>Админ-панель</h3>
+          <p class="small">
+            Демо-доступ: email <b>admin@gosresale.ai</b>, пароль <b>admin123</b>
+          </p>
+          <br />
+
+          <input class="input" id="adminTitle" placeholder="Название продукта" />
+          <input class="input" id="adminPrice" placeholder="Цена, например 9$" />
+          <input class="input" id="adminIcon" placeholder="Эмодзи, например 🚀" />
+          <textarea class="input" id="adminDesc" placeholder="Описание продукта"></textarea>
+
+          <button class="btn btn-primary" onclick="addProduct()">Добавить продукт</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="profile">
+      <div class="container two-col">
+        <div class="profile-card">
+          <div class="profile-avatar" id="profileAvatar">G</div>
+          <h2 id="profileName">Гость</h2>
+          <p class="small" id="profileEmail">Вы не вошли в аккаунт</p>
+          <br />
+
+          <input class="input" id="nicknameInput" placeholder="Новый никнейм" />
+          <button class="btn btn-primary" onclick="updateNickname()">Сохранить никнейм</button>
+          <br /><br />
+          <button class="btn btn-ghost" onclick="logout()">Выйти</button>
+        </div>
+
+        <div class="support-card" id="support">
+          <h2>AI-помощник</h2>
+          <p class="small">
+            Напиши вопрос про AI, продукты, оплату или запуск проекта.
+          </p>
+          <br />
+
+          <div class="chat-box" id="chatBox">
+            <div class="msg bot">
+              Привет! Я AI-помощник GOSRESALE. Спроси меня про искусственный интеллект, контент или мини-продукты.
+            </div>
+          </div>
+
+          <input class="input" id="chatInput" placeholder="Напиши вопрос..." onkeydown="chatEnter(event)" />
+          <button class="btn btn-primary" onclick="sendMessage()">Отправить</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-title">
+          <h2>Тарифы</h2>
+          <p>Блок можно использовать для продажи обучения, закрытого канала или AI-продукта.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="pricing-card">
+            <h3>Start</h3>
+            <div class="price">0$</div>
+            <p>Для старта и знакомства с AI.</p>
+            <ul class="pricing-list">
+              <li>Бесплатные промты</li>
+              <li>Базовые идеи</li>
+              <li>Открытые материалы</li>
+            </ul>
+            <button class="btn btn-ghost" onclick="openModal('register')">Начать</button>
+          </div>
+
+          <div class="pricing-card featured">
+            <h3>Pro</h3>
+            <div class="price">9$</div>
+            <p>Для тех, кто хочет делать контент и продукт.</p>
+            <ul class="pricing-list">
+              <li>AI-гайды</li>
+              <li>Контент-планы</li>
+              <li>База ниш</li>
+              <li>Шаблоны продаж</li>
+            </ul>
+            <button class="btn btn-primary" onclick="buyProduct('Pro доступ')">Купить</button>
+          </div>
+
+          <div class="pricing-card">
+            <h3>Business</h3>
+            <div class="price">29$</div>
+            <p>Для запуска полноценной воронки.</p>
+            <ul class="pricing-list">
+              <li>AI-стратегия</li>
+              <li>Воронка Telegram</li>
+              <li>Продуктовая упаковка</li>
+              <li>Поддержка</li>
+            </ul>
+            <button class="btn btn-primary" onclick="buyProduct('Business доступ')">Купить</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Отзывы</h2>
+          <p>Можно заменить на реальные отзывы клиентов после запуска.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="review-card">
+            <h3>Дима</h3>
+            <p>“Сайт выглядит как настоящий AI-продукт. Можно сразу вести людей из TikTok.”</p>
+          </div>
+
+          <div class="review-card">
+            <h3>Артём</h3>
+            <p>“Понравился личный кабинет, каталог и AI-помощник. Для старта очень мощно.”</p>
+          </div>
+
+          <div class="review-card">
+            <h3>Максим</h3>
+            <p>“Такой сайт можно использовать под гайды, промты, канал или мини-курс.”</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 GOSRESALE AI. Сайт создан для проекта про искусственный интеллект.</p>
+      <p class="small">Связь: Telegram / Support / AI Tools</p>
+    </div>
+  </footer>
+
+  <div class="modal" id="authModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="modalTitle">Вход</h2>
+        <button class="close" onclick="closeModal()">×</button>
+      </div>
+
+      <div id="authNotice" class="notice"></div>
+
+      <input class="input" id="authName" placeholder="Ваш никнейм" />
+      <input class="input" id="authEmail" placeholder="Email" />
+      <input class="input" id="authPassword" type="password" placeholder="Пароль" />
+
+      <button class="btn btn-primary" style="width:100%" onclick="submitAuth()">Продолжить</button>
+
+      <br /><br />
+      <p class="small" id="switchText">
+        Нет аккаунта?
+        <a href="#" onclick="openModal('register')" style="color:#00ffb3">Зарегистрироваться</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    let authMode = "login";
+
+    const defaultProducts = [
+      {
+        title: "AI Prompts Pack",
+        price: "5$",
+        icon: "🧠",
+        desc: "Набор промтов для генерации контента, идей, продаж и Telegram-постов."
+      },
+      {
+        title: "База AI-ниш",
+        price: "9$",
+        icon: "📈",
+        desc: "Подборка ниш, которые можно запускать через TikTok, Telegram и AI."
+      },
+      {
+        title: "Контент-план на 30 дней",
+        price: "7$",
+        icon: "🎬",
+        desc: "Готовая структура видео, хуков, CTA и постов для продвижения."
+      },
+      {
+        title: "AI Mini Product Guide",
+        price: "12$",
+        icon: "🚀",
+        desc: "Гайд по созданию мини-продукта с помощью искусственного интеллекта."
+      },
+      {
+        title: "Telegram Funnel Kit",
+        price: "15$",
+        icon: "💎",
+        desc: "Шаблоны для прогрева, навигации, продаж и оформления канала."
+      },
+      {
+        title: "AI Sales Scripts",
+        price: "6$",
+        icon: "💬",
+        desc: "Готовые тексты для продаж, описаний, офферов и сообщений клиентам."
+      }
+    ];
+
+    function getProducts() {
+      const saved = localStorage.getItem("ai_products");
+      if (saved) return JSON.parse(saved);
+      localStorage.setItem("ai_products", JSON.stringify(defaultProducts));
+      return defaultProducts;
+    }
+
+    function getUser() {
+      const user = localStorage.getItem("ai_user");
+      return user ? JSON.parse(user) : null;
+    }
+
+    function setUser(user) {
+      localStorage.setItem("ai_user", JSON.stringify(user));
+      updateUI();
+    }
+
+    function openModal(mode) {
+      authMode = mode;
+      const modal = document.getElementById("authModal");
+      const title = document.getElementById("modalTitle");
+      const nameInput = document.getElementById("authName");
+      const switchText = document.getElementById("switchText");
+      const notice = document.getElementById("authNotice");
+
+      notice.className = "notice";
+      notice.textContent = "";
+
+      if (mode === "login") {
+        title.textContent = "Вход";
+        nameInput.style.display = "none";
+        switchText.innerHTML = `Нет аккаунта? <a href="#" onclick="openModal('register')" style="color:#00ffb3">Зарегистрироваться</a>`;
+      } else {
+        title.textContent = "Регистрация";
+        nameInput.style.display = "block";
+        switchText.innerHTML = `Уже есть аккаунт? <a href="#" onclick="openModal('login')" style="color:#00ffb3">Войти</a>`;
+      }
+
+      modal.classList.add("active");
+    }
+
+    function closeModal() {
+      document.getElementById("authModal").classList.remove("active");
+    }
+
+    function showNotice(type, text) {
+      const notice = document.getElementById("authNotice");
+      notice.className = "notice " + type;
+      notice.textContent = text;
+    }
+
+    function submitAuth() {
+      const name = document.getElementById("authName").value.trim();
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value.trim();
+
+      if (!email || !password) {
+        showNotice("error", "Введите email и пароль.");
+        return;
+      }
+
+      if (authMode === "register") {
+        if (!name) {
+          showNotice("error", "Введите никнейм.");
+          return;
+        }
+
+        const user = {
+          name,
+          email,
+          password,
+          isAdmin: email === "admin@gosresale.ai" && password === "admin123"
+        };
+
+        setUser(user);
+        showNotice("success", "Аккаунт создан!");
+        setTimeout(closeModal, 700);
+      } else {
+        const savedUser = getUser();
+
+        if (email === "admin@gosresale.ai" && password === "admin123") {
+          setUser({
+            name: "Admin",
+            email,
+            password,
+            isAdmin: true
+          });
+          showNotice("success", "Вход в админ-панель выполнен!");
+          setTimeout(closeModal, 700);
+          return;
+        }
+
+        if (!savedUser) {
+          showNotice("error", "Аккаунт не найден. Зарегистрируйтесь.");
+          return;
+        }
+
+        if (savedUser.email === email && savedUser.password === password) {
+          setUser(savedUser);
+          showNotice("success", "Вы вошли в аккаунт!");
+          setTimeout(closeModal, 700);
+        } else {
+          showNotice("error", "Неверный email или пароль.");
+        }
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem("ai_user");
+      updateUI();
+    }
+
+    function updateUI() {
+      const user = getUser();
+      const navActions = document.getElementById("navActions");
+      const profileName = document.getElementById("profileName");
+      const profileEmail = document.getElementById("profileEmail");
+      const profileAvatar = document.getElementById("profileAvatar");
+      const lockedProducts = document.getElementById("lockedProducts");
+      const adminPanel = document.getElementById("adminPanel");
+
+      if (user) {
+        navActions.innerHTML = `
+          <button class="btn btn-ghost" onclick="location.href='#profile'">${user.name}</button>
+          <button class="btn btn-primary" onclick="logout()">Выйти</button>
+        `;
+
+        profileName.textContent = user.name;
+        profileEmail.textContent = user.email;
+        profileAvatar.textContent = user.name[0].toUpperCase();
+
+        lockedProducts.style.display = "none";
+
+        if (user.isAdmin) {
+          adminPanel.classList.add("active");
+        } else {
+          adminPanel.classList.remove("active");
+        }
+      } else {
+        navActions.innerHTML = `
+          <button class="btn btn-ghost" onclick="openModal('login')">Войти</button>
+          <button class="btn btn-primary" onclick="openModal('register')">Регистрация</button>
+        `;
+
+        profileName.textContent = "Гость";
+        profileEmail.textContent = "Вы не вошли в аккаунт";
+        profileAvatar.textContent = "G";
+        lockedProducts.style.display = "block";
+        adminPanel.classList.remove("active");
+      }
+
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const user = getUser();
+      const grid = document.getElementById("productsGrid");
+      const search = document.getElementById("productSearch").value.toLowerCase();
+
+      grid.innerHTML = "";
+
+      if (!user) return;
+
+      const products = getProducts().filter(product =>
+        product.title.toLowerCase().includes(search) ||
+        product.desc.toLowerCase().includes(search)
+      );
+
+      products.forEach(product => {
+        const card = document.createElement("div");
+        card.className = "product-card";
+        card.innerHTML = `
+          <div class="product-img">${product.icon}</div>
+          <h3>${product.title}</h3>
+          <p>${product.desc}</p>
+          <div class="price">${product.price}</div>
+          <button class="btn btn-primary" onclick="buyProduct('${product.title}')">Купить</button>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function handleProductAccess() {
+      const user = getUser();
+
+      if (!user) {
+        openModal("register");
+      } else {
+        location.href = "#products";
+        renderProducts();
+      }
+    }
+
+    function buyProduct(productName) {
+      const user = getUser();
+
+      if (!user) {
+        openModal("register");
+        return;
+      }
+
+      alert(
+        "Заказ создан: " + productName +
+        "\\n\\nЗдесь можно подключить оплату через Telegram, карту, USDT или ручную выдачу."
+      );
+    }
+
+    function updateNickname() {
+      const user = getUser();
+      const nickname = document.getElementById("nicknameInput").value.trim();
+
+      if (!user) {
+        openModal("login");
+        return;
+      }
+
+      if (!nickname) {
+        alert("Введите новый никнейм.");
+        return;
+      }
+
+      user.name = nickname;
+      setUser(user);
+      document.getElementById("nicknameInput").value = "";
+      alert("Никнейм обновлён!");
+    }
+
+    function addProduct() {
+      const user = getUser();
+
+      if (!user || !user.isAdmin) {
+        alert("Доступ только для администратора.");
+        return;
+      }
+
+      const title = document.getElementById("adminTitle").value.trim();
+      const price = document.getElementById("adminPrice").value.trim();
+      const icon = document.getElementById("adminIcon").value.trim();
+      const desc = document.getElementById("adminDesc").value.trim();
+
+      if (!title || !price || !icon || !desc) {
+        alert("Заполните все поля.");
+        return;
+      }
+
+      const products = getProducts();
+      products.push({ title, price, icon, desc });
+      localStorage.setItem("ai_products", JSON.stringify(products));
+
+      document.getElementById("adminTitle").value = "";
+      document.getElementById("adminPrice").value = "";
+      document.getElementById("adminIcon").value = "";
+      document.getElementById("adminDesc").value = "";
+
+      renderProducts();
+      alert("Продукт добавлен!");
+    }
+
+    function sendMessage() {
+      const input = document.getElementById("chatInput");
+      const chatBox = document.getElementById("chatBox");
+      const text = input.value.trim();
+
+      if (!text) return;
+
+      const userMsg = document.createElement("div");
+      userMsg.className = "msg user";
+      userMsg.textContent = text;
+      chatBox.appendChild(userMsg);
+
+      input.value = "";
+
+      setTimeout(() => {
+        const botMsg = document.createElement("div");
+        botMsg.className = "msg bot";
+        botMsg.textContent = getBotAnswer(text);
+        chatBox.appendChild(botMsg);
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }, 500);
+
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function chatEnter(event) {
+      if (event.key === "Enter") {
+        sendMessage();
+      }
+    }
+
+    function getBotAnswer(text) {
+      const q = text.toLowerCase();
+
+      if (q.includes("оплат") || q.includes("куп")) {
+        return "Оплату можно подключить через Telegram, карту, USDT или ручную выдачу. На GitHub Pages лучше использовать кнопку с переходом в Telegram.";
+      }
+
+      if (q.includes("тик ток") || q.includes("tiktok")) {
+        return "Для TikTok делай короткие ролики: боль аудитории, быстрый результат, демонстрация AI-инструмента и CTA в Telegram.";
+      }
+
+      if (q.includes("промт") || q.includes("prompt")) {
+        return "Хороший промт должен содержать роль, задачу, стиль, формат ответа и ограничения. Например: 'Ты эксперт по TikTok, дай 10 вирусных хуков...'";
+      }
+
+      if (q.includes("сайт") || q.includes("github")) {
+        return "Чтобы запустить сайт, создай репозиторий на GitHub, загрузи index.html, зайди в Settings → Pages и выбери ветку main.";
+      }
+
+      if (q.includes("искусственный интеллект") || q.includes("ai") || q.includes("ии")) {
+        return "AI можно использовать для контента, дизайна, сайтов, ботов, анализа ниш, генерации идей и автоматизации продаж.";
+      }
+
+      return "Я понял вопрос. Совет: упакуй идею в простой оффер, сделай контент под боль аудитории и веди людей в Telegram или на продукт.";
+    }
+
+    document.addEventListener("DOMContentLoaded", updateUI);
+  </script>
+</body>
+</html>
